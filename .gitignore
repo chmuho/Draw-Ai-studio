@@ -1,0 +1,18 @@
+# Runtime logs
+*.log
+
+# Local AI runtime and downloaded model weights
+tools/
+
+# Generated images and user uploads should not be committed
+output/
+input/
+
+# Dependencies / OS noise
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Local environment secrets
+.env
+.env.*

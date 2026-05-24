@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Draw AI Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="panel controls">
+          <div class="brand">
+            <span class="mark">D</span>
+            <div>
+              <h1>Draw AI Studio</h1>
+              <p>실사화, 피규어화, 포즈 합성, 3D 컨셉 변환</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>변환 모드</label>
+            <div class="mode-grid" id="modeGrid">
+              <button class="mode active" data-mode="realistic">실사화</button>
+              <button class="mode" data-mode="figure">피규어</button>
+              <button class="mode" data-mode="pose">포즈 합성</button>
+              <button class="mode" data-mode="cinematic3d">3D 렌더</button>
+              <button class="mode" data-mode="turnaround">턴어라운드</button>
+              <button class="mode" data-mode="model3d">3D 제작용</button>
+            </div>
+          </div>
+
+          <div class="dropzones">
+            <label class="dropzone" for="primaryImage">
+              <input id="primaryImage" type="file" accept="image/png,image/jpeg,image/webp">
+              <span class="drop-title">대상 이미지</span>
+              <span class="drop-copy">캐릭터, 사진, 일러스트 업로드</span>
+              <img id="primaryPreview" alt="">
+            </label>
+
+            <label class="dropzone optional" for="poseImage">
+              <input id="poseImage" type="file" accept="image/png,image/jpeg,image/webp">
+              <span class="drop-title">포즈 이미지</span>
+              <span class="drop-copy">포즈 합성 모드에서 사용</span>
+              <img id="posePreview" alt="">
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="prompt">추가 요청</label>
+            <textarea id="prompt" rows="4" placeholder="예: 머리 비율은 유지하고 고급 PVC 피규어처럼, 투명 받침대, 스튜디오 조명"></textarea>
+          </div>
+
+          <div class="split">
+            <label class="field">
+              <span>스타일</span>
+              <select id="style">
+                <option value="balanced">균형</option>
+                <option value="photo">실사 사진</option>
+                <option value="toy">피규어 제품샷</option>
+                <option value="game">게임 시네마틱</option>
+                <option value="studio">스튜디오 렌더</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>크기</span>
+              <select id="size">
+                <option value="1024x1024">정사각</option>
+                <option value="1024x1536">세로형</option>
+                <option value="1536x1024">가로형</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="slider-row">
+            <label for="realism">현실감 <b id="realismValue">70</b></label>
+            <input id="realism" type="range" min="0" max="100" value="70">
+          </div>
+
+          <div class="slider-row">
+            <label for="fidelity">원본 유지 <b id="fidelityValue">75</b></label>
+            <input id="fidelity" type="range" min="0" max="100" value="75">
+          </div>
+
+          <button class="generate" id="generateBtn">생성하기</button>
+        </aside>
+
+        <section class="stage">
+          <div class="toolbar">
+            <div>
+              <p class="eyebrow">Result</p>
+              <h2 id="modeTitle">2D/사진 실사화</h2>
+            </div>
+            <div class="status" id="status">대기 중</div>
+          </div>
+
+          <div class="result-frame" id="resultFrame">
+            <div class="empty">
+              <strong>이미지를 업로드하고 변환을 시작하세요.</strong>
+              <span>ComfyUI가 켜져 있으면 무료 로컬 생성으로 실행하고, 꺼져 있으면 지시문을 미리 보여줍니다.</span>
+            </div>
+            <img id="resultImage" alt="생성 결과">
+          </div>
+
+          <div class="prompt-panel">
+            <div class="prompt-head">
+              <strong>생성 지시문</strong>
+              <button id="copyPrompt" type="button">복사</button>
+            </div>
+            <pre id="promptOutput">아직 생성된 지시문이 없습니다.</pre>
+          </div>
+
+          <div class="capabilities">
+            <article>
+              <b>실사화</b>
+              <span>2D 캐릭터나 사진을 현실적인 인물/장면으로 변환</span>
+            </article>
+            <article>
+              <b>피규어화</b>
+              <span>SD 비율을 살린 장난감, PVC, 레진 렌더 생성</span>
+            </article>
+            <article>
+              <b>포즈 합성</b>
+              <span>대상 이미지의 인물이 포즈 이미지의 자세를 하도록 지시</span>
+            </article>
+            <article>
+              <b>3D 제작용</b>
+              <span>실제 3D 모델링 전 컨셉시트와 멀티뷰 생성</span>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

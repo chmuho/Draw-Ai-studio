@@ -1,0 +1,12 @@
+{
+  "name": "draw-ai-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Image transformation studio for realization, figure, pose transfer, and 3D concept workflows.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
